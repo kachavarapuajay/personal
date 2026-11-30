@@ -1,0 +1,22 @@
+[Unit]
+Description=OpenTally backend (Tally sync + reports API)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=opentally
+Group=opentally
+WorkingDirectory=/opt/opentally/backend
+EnvironmentFile=/opt/opentally/backend/.env
+ExecStart=/opt/opentally/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --proxy-headers
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/opentally/backend
+
+[Install]
+WantedBy=multi-user.target

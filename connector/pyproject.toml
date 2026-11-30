@@ -1,0 +1,13 @@
+[project]
+name = "opentally-connector"
+version = "0.1.0"
+description = "OpenTally Windows connector: pulls data out of Tally Prime and pushes vouchers back in"
+requires-python = ">=3.11"
+dependencies = ["requests>=2.31", "fastapi>=0.110", "uvicorn[standard]>=0.29", "SQLAlchemy>=2.0", "pydantic>=2.5"]
+
+[project.scripts]
+opentally-connector = "opentally_connector.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

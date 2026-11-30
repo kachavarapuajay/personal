@@ -1,0 +1,5 @@
+<ENVELOPE><BODY><DATA><COLLECTION>
+  <GROUP NAME="Sundry Debtors"><PARENT>Current Assets</PARENT><GUID>grp-1</GUID></GROUP>
+  <GROUP NAME="Current Assets"><PARENT>Assets</PARENT><GUID>grp-2</GUID></GROUP>
+  <GROUP NAME="Bank Accounts"><PARENT>Current Assets</PARENT><GUID>grp-3</GUID></GROUP>
+</COLLECTION></DATA></BODY></ENVELOPE>

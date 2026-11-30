@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: opentally
+      POSTGRES_USER: opentally
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U opentally -d opentally"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      OPENTALLY_DATABASE_URL: postgresql+psycopg2://opentally:${POSTGRES_PASSWORD}@db:5432/opentally
+      OPENTALLY_JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      OPENTALLY_SETUP_KEY: ${SETUP_KEY:?set SETUP_KEY in .env}
+      OPENTALLY_ADMIN_EMAIL: ${ADMIN_EMAIL:-owner@example.com}
+      OPENTALLY_ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env}
+      OPENTALLY_CORS_ORIGINS: ${CORS_ORIGINS:-*}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - backend_data:/app/backend/data
+
+volumes:
+  pgdata:
+  backend_data:

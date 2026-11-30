@@ -1,0 +1,17 @@
+.git
+.gitignore
+app/
+connector/
+docs/
+scripts/
+deploy/
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/*.egg-info
+**/.venv
+**/*.db
+**/*.log
+README.md
+CONTRIBUTING.md
+LICENSE

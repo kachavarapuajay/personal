@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WiX 3 script — builds OpenTallyConnector-0.1.0.msi on Windows
+       candle.exe -out build\ installer\installer.wxs
+       light.exe -ext WixUIExtension -out build\OpenTallyConnector-0.1.0.msi build\installer.wixobj -->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*"
+           Name="OpenTally Connector"
+           Language="1033"
+           Version="0.1.0"
+           Manufacturer="OpenTally contributors"
+           UpgradeCode="3F1D9C2E-6B4A-4E77-8C1F-2D5A9E7B4C33">
+
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" Platform="x64" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of OpenTally Connector is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="ProgramsFolder" Name="Programs">
+          <Directory Id="INSTALLFOLDER" Name="OpenTally Connector">
+            <Component Id="ConnectorExe" Guid="A1C4E7B2-9D38-4F5A-B6C2-8E1F3A7D9B54" Win64="yes">
+              <File Id="OpenTallyConnectorExe" Source="dist\OpenTallyConnector.exe" KeyPath="yes">
+                <Shortcut Id="StartMenuShortcut"
+                          Directory="ProgramMenuDir"
+                          Name="OpenTally Connector"
+                          Description="Sync Tally Prime with OpenTally"
+                          Arguments="tray"
+                          WorkingDirectory="INSTALLFOLDER"
+                          Advertise="yes" />
+              </File>
+            </Component>
+          </Directory>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ProgramMenuDir" Name="OpenTally Connector" />
+      </Directory>
+    </Directory>
+
+    <DirectoryRef Id="ProgramMenuDir">
+      <Component Id="ProgramMenuShortcut" Guid="C7E2A5D9-1B64-4A83-9F2D-6E4B8C1A3D77">
+        <RemoveFolder Id="RemoveProgramMenuDir" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\OpenTally\Connector"
+                       Name="menu" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <Feature Id="MainFeature" Title="OpenTally Connector" Level="1" Absent="disallow">
+      <ComponentRef Id="ConnectorExe" />
+      <ComponentRef Id="ProgramMenuShortcut" />
+    </Feature>
+
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+    <UIRef Id="WixUI_InstallDir" />
+    <UIRef Id="WixUI_ErrorProgressText" />
+  </Product>
+</Wix>

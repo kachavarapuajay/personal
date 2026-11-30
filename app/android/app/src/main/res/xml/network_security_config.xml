@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  OpenTally talks to two very different endpoints:
+    * server mode  -> https://your-server, normal TLS
+    * LAN mode     -> http://<office-pc-ip>:9100, plain HTTP on a private network
+  Android 9+ blocks cleartext by default, and <domain> entries only match DNS
+  names (192.168.0.0 is not an IP range), so the only workable setting is to
+  allow cleartext globally. Use server mode with HTTPS for anything off-LAN.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </base-config>
+</network-security-config>
