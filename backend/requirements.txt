@@ -7,5 +7,3 @@ PyJWT>=2.8
 email-validator>=2.1
 python-multipart>=0.0.9
 psycopg2-binary>=2.9   # only needed for Postgres
-# local shared package
--e ../packages/opentally_core
