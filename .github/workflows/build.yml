@@ -21,7 +21,7 @@ jobs:
           pip install -e packages/opentally_core
           pip install -r backend/requirements.txt
           pip install -r connector/requirements.txt
-          pip install pytest
+          pip install pytest httpx httpx2 || pip install pytest httpx
       - name: Backend tests
         run: cd backend && python -m pytest -q
       - name: Connector tests
