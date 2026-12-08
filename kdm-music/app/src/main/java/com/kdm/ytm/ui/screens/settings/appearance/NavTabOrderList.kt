@@ -59,7 +59,11 @@ internal fun NavTabOrderList(
     modifier: Modifier = Modifier,
 ) {
     val haptic = LocalHapticFeedback.current
-    val persistedTabs = remember(order) { (order + DEFAULT_NAV_TAB_ORDER).distinct().mapNotNull(FlowTab::fromId) }
+    // Only the tabs this build has: the order list never offers a tab the bar cannot show.
+    val persistedTabs =
+        remember(order, enabledTabs) {
+            (order + DEFAULT_NAV_TAB_ORDER).distinct().mapNotNull(FlowTab::fromId).filter { it in enabledTabs }
+        }
     // Held locally so a drop shows its result at once instead of snapping back until DataStore emits.
     var tabs by remember(persistedTabs) { mutableStateOf(persistedTabs) }
 

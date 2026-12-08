@@ -58,7 +58,7 @@ fun FlowTab.icon(selected: Boolean): ImageVector =
     when (this) {
         FlowTab.Home -> if (selected) Icons.Filled.Home else Icons.Outlined.Home
         FlowTab.Shorts -> ImageVector.vectorResource(if (selected) R.drawable.ic_shorts_filled else R.drawable.ic_shorts)
-        FlowTab.Music -> if (selected) Icons.Filled.MusicNote else Icons.Outlined.MusicNote
+        FlowTab.Music -> if (selected) Icons.Filled.Home else Icons.Outlined.Home
         FlowTab.Subscriptions -> if (selected) Icons.Filled.Subscriptions else Icons.Outlined.Subscriptions
         FlowTab.Library -> if (selected) Icons.Filled.VideoLibrary else Icons.Outlined.VideoLibrary
         FlowTab.Search -> if (selected) Icons.Filled.Search else Icons.Outlined.Search

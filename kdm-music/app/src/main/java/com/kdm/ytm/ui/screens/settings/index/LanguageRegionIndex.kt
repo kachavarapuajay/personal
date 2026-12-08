@@ -63,5 +63,5 @@ internal object LanguageRegionIndex {
             destination = page,
         )
 
-    val all = listOf(appLanguage, contentLanguage, contentCountry, originalTitles, translateWith, translationServer, translateTo)
+    val all = listOf(appLanguage, contentLanguage, contentCountry, translateWith, translationServer, translateTo)
 }

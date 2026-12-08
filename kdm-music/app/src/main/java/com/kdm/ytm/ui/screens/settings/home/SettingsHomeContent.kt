@@ -64,7 +64,8 @@ internal fun SettingsListScope.homeContent(
     }
     group(key = "home.watching", header = R.string.settings_group_watching) {
         page(SettingsDestination.PLAYBACK)
-        page(SettingsDestination.CONTENT)
+        page(SettingsDestination.MUSIC_HOME)
+        page(SettingsDestination.LIBRARY)
         page(SettingsDestination.INTEGRATIONS)
     }
     group(key = "home.data", header = R.string.settings_group_data) {

@@ -142,27 +142,7 @@ internal fun SettingsListScope.playbackSections(
         switch(PlaybackIndex.sleepTimerButton, viewModel.sleepTimerButton, viewModel::setSleepTimerButton)
         switch(PlaybackIndex.lockButton, viewModel.lockButton, viewModel::setLockButton)
         switch(PlaybackIndex.speedIndicator, viewModel.speedIndicator, viewModel::setSpeedIndicator)
-        switch(PlaybackIndex.commentsButton, viewModel.commentsButton, viewModel::setCommentsButton)
-        switch(PlaybackIndex.sponsorBlockButton, viewModel.sponsorBlockButton, viewModel::setSponsorBlockButton)
         switch(PlaybackIndex.nextPrevButtons, viewModel.nextPrevButtons, viewModel::setNextPrevButtons)
-    }
-    group(key = "playback.pip", header = R.string.settings_section_pip) {
-        switch(PlaybackIndex.autoPip, viewModel.autoPip, viewModel::setAutoPip)
-        switch(PlaybackIndex.continueWatchingMiniPlayer, viewModel.continueWatchingMiniPlayer, viewModel::setContinueWatchingMiniPlayer)
-        switch(PlaybackIndex.minimizeToAudioBar, viewModel.minimizeToAudioBar, viewModel::setMinimizeToAudioBar)
-        switch(PlaybackIndex.restoreMusicMiniPlayer, viewModel.restoreMusicMiniPlayer, viewModel::setRestoreMusicMiniPlayer)
-        switch(PlaybackIndex.openMusicPlayerOnPlay, viewModel.openMusicPlayerOnPlay, viewModel::setOpenMusicPlayerOnPlay)
-    }
-    group(key = "playback.languages", header = R.string.settings_section_language_captions) {
-        choice(PlaybackIndex.audioLanguage, onClick = { openDialog(PlaybackDialog.AUDIO_LANGUAGE) }) {
-            val code by viewModel.audioLanguage.collectAsStateWithLifecycle()
-            audioLanguageLabel(code)
-        }
-        choice(PlaybackIndex.subtitleLanguage, onClick = { openDialog(PlaybackDialog.SUBTITLE_LANGUAGE) }) {
-            val code by viewModel.subtitleLanguage.collectAsStateWithLifecycle()
-            subtitleLanguageLabel(code)
-        }
-        switch(PlaybackIndex.autoCaptions, viewModel.autoCaptions, viewModel::setAutoCaptions)
     }
     group(key = "playback.music", header = R.string.settings_section_music) {
         switch(PlaybackIndex.endlessRadio, viewModel.endlessRadio, viewModel::setEndlessRadio)

@@ -231,46 +231,6 @@ internal fun PlayerAppearanceScreen(
         }
         musicMiniGroup(musicMini, viewModel)
         lyricsLookGroup(viewModel, lyricsOptions)
-        group(key = "player_appearance.video", header = R.string.settings_section_video_player) {
-            switch(PlayerAppearanceIndex.adaptiveSize, adaptiveSize, viewModel::setAdaptivePlayerSize)
-            switch(PlayerAppearanceIndex.fullscreenZoomToFill, viewModel.fullscreenZoomToFill, viewModel::setFullscreenZoomToFill)
-            switch(PlayerAppearanceIndex.scrollAway, scrollAway, viewModel::setPlayerScrollAway)
-            switch(PlayerAppearanceIndex.ambientMode, ambientMode, viewModel::setAmbientMode)
-            switch(PlayerAppearanceIndex.ambientGlow, ambientGlow, viewModel::setAmbientGlow)
-            switch(PlayerAppearanceIndex.immersiveGlow, immersiveGlow, viewModel::setImmersiveGlow, enabled = ambientGlow)
-            switch(
-                PlayerAppearanceIndex.immersiveScrollDim,
-                viewModel.immersiveScrollDim,
-                viewModel::setImmersiveScrollDim,
-                enabled = ambientGlow && immersiveGlow,
-            )
-            switch(
-                PlayerAppearanceIndex.glowInBatterySaver,
-                viewModel.glowInBatterySaver,
-                viewModel::setGlowInBatterySaver,
-                enabled = ambientGlow,
-            )
-            toggleGroup(
-                PlayerAppearanceIndex.ambientMotion,
-                ambientMotionOptions,
-                viewModel.ambientResponsive,
-                viewModel::setAmbientResponsive,
-                enabled = ambientMode || ambientGlow,
-            )
-            switch(PlayerAppearanceIndex.videoArtworkColors, videoArtworkColors, viewModel::setVideoArtworkColors)
-            switch(PlayerAppearanceIndex.groupedQuality, groupedQuality, viewModel::setGroupedQualitySelector)
-            switch(PlayerAppearanceIndex.paidPromotion, paidPromotion, viewModel::setPaidPromotionLabel)
-            nav(PlayerAppearanceIndex.gestureOverlay, value = gestureLabel, onClick = { sheet = PreviewSheet.GESTURE })
-            toggleGroup(
-                PlayerAppearanceIndex.sidePanelWidth,
-                sidePanelOptions,
-                viewModel.fullscreenSidePanelWidth,
-                viewModel::setFullscreenSidePanelWidth,
-            )
-        }
-        group(key = "player_appearance.shorts", header = R.string.content_settings_header_shorts) {
-            toggleGroup(PlayerAppearanceIndex.shortsUi, shortsOptions, shortsUi, viewModel::setShortsUiMode)
-        }
         group(key = "player_appearance.mini_player", header = R.string.settings_section_mini_player) {
             toggleGroup(
                 PlayerAppearanceIndex.miniPlayerSize,

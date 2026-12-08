@@ -22,6 +22,7 @@ internal object SettingsIndex {
             SettingsDestination.WIDGETS,
             SettingsDestination.WELLBEING,
             SettingsDestination.LOCAL_MEDIA,
+            SettingsDestination.CONTENT,
         )
 
     /** Keys whose row is about watching rather than listening. */

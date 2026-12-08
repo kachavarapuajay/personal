@@ -557,7 +557,7 @@
     <!-- Navigation -->
     <string name="nav_home">Home</string>
     <string name="nav_shorts">Shorts</string>
-    <string name="nav_music">Music</string>
+    <string name="nav_music">Home</string>
     <string name="nav_subs">Subs</string>
     <string name="nav_library">Library</string>
     <string name="notifications">Notifications</string>
@@ -2566,7 +2566,7 @@
     <string name="action_play_all">Play all</string>
     <string name="loading_music">Loading music...</string>
     <!-- Enhanced Music Screen -->
-    <string name="screen_title_music">MUSIC</string>
+    <string name="screen_title_music">Home</string>
     <string name="section_listen_again">Listen again</string>
     <string name="section_on_repeat">On Repeat</string>
     <string name="section_daily_mix_title">%1$s Mix</string>

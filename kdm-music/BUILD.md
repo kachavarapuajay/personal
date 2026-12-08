@@ -29,6 +29,8 @@ open-source YouTube Music/YouTube client). Everything below was changed in sourc
 | Settings › Shorts player, Related videos, Video fullscreen, Song/Video switch | present | removed |
 | About | credits, website, GitHub, Reddit, creator, licence links, notices, changelog, donations | name + version + device info only |
 | Changelog assets | 12 Flow release-note files | removed |
+| CameraX QR scanner (device pairing) | live camera preview + ZXing frame decoding, CAMERA permission | removed; pairing code is typed or pasted |
+| Release shrinking | R8 default mode | R8 full mode + optimised resource shrinking |
 | Donation prompt | shown after some use | never shown |
 | Launcher icon | purple play badge (one artwork shared by 26 icon variants) | orange pinwheel mark, adaptive icon with background + foreground + monochrome layers |
 | Launcher icon | purple play badge (one artwork shared by 26 icon variants) | orange pinwheel mark, adaptive icon with background + foreground + monochrome layers |

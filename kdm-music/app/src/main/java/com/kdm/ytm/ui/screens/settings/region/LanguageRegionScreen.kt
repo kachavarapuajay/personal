@@ -96,12 +96,6 @@ internal fun LanguageRegionScreen(
                 showChevron = false,
                 onClick = { dialog = LanguageRegionDialog.CONTENT_COUNTRY },
             )
-            switch(
-                LanguageRegionIndex.originalTitles,
-                state = viewModel.originalTitles,
-                onCheckedChange = viewModel::setOriginalTitles,
-                icon = Icons.Outlined.Title,
-            )
         }
         group(key = "language_region.translation", header = R.string.settings_translation_header) {
             nav(
