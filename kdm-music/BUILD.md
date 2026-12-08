@@ -31,6 +31,13 @@ open-source YouTube Music/YouTube client). Everything below was changed in sourc
 | Changelog assets | 12 Flow release-note files | removed |
 | CameraX QR scanner (device pairing) | live camera preview + ZXing frame decoding, CAMERA permission | removed; pairing code is typed or pasted |
 | Release shrinking | R8 default mode | R8 full mode + optimised resource shrinking |
+| Music tab | "Music", music-note icon | **Home**, house icon; the page title is Home too |
+| Settings list | Appearance, Language & region, Playback, Content, Integrations, Profiles, Backup, Sync, History, Downloads, Notifications, Network, Wellbeing, Security, About, Diagnostics | Appearance, Language & region, Playback, Music home, Library, Integrations, Backup, History, Downloads, Notifications, Network, Security, About |
+| Settings rows | video player appearance, Shorts appearance, picture-in-picture, captions/audio language, comments and SponsorBlock buttons, new-video and Shorts alerts, original titles, Content/Home-feed chips and new-video button | removed |
+| Navigation bar order list | offered all eight tabs | offers only Home, Search, Library, Downloads |
+| On-disk folders | Download/KDM Tube, Music/KDM Tube | Download/KDMusic, Music/KDMusic |
+| Backup files and titles | flow_backup.json, kdm_tube_master_backup.zip, "Master Backup" | KDMusic_backup.json, KDMusic_master_backup.zip, "KDMusic Master Backup" |
+| Scrobble client and MP4 encoder tag | KDM Tube | KDMusic |
 | Donation prompt | shown after some use | never shown |
 | Launcher icon | purple play badge (one artwork shared by 26 icon variants) | orange pinwheel mark, adaptive icon with background + foreground + monochrome layers |
 | Launcher icon | purple play badge (one artwork shared by 26 icon variants) | orange pinwheel mark, adaptive icon with background + foreground + monochrome layers |

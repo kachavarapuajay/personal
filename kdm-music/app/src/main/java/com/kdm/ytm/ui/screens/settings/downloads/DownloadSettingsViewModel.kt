@@ -220,7 +220,7 @@ class DownloadSettingsViewModel
 
         companion object {
             const val DEFAULT_THREADS = 3
-            private const val APP_FOLDER = "KDM Tube"
+            private const val APP_FOLDER = "KDMusic"
             private const val INTERNAL_FOLDER = "downloads"
         }
     }
