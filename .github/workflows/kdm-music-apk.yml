@@ -21,12 +21,13 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - uses: android-actions/setup-android@v3
-
       - name: Install SDK packages
         run: |
-          sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager "platforms;android-37.1" "build-tools;37.0.0" "build-tools;36.0.0" "platform-tools"
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.1" "build-tools;37.0.0" "build-tools;36.0.0"
 
       - name: Build APK
         run: ./gradlew :app:assembleFossDebug --stacktrace --console=plain
