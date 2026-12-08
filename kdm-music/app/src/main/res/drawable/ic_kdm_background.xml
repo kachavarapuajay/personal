@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive-icon background: full-bleed, opaque, no rounded corners; the launcher applies the mask. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
     <gradient
-        android:angle="315"
-        android:startColor="#7B2FF7"
-        android:centerColor="#4B18B8"
-        android:endColor="#1A0B3B"
+        android:angle="270"
+        android:startColor="#FFFF8C24"
+        android:endColor="#FFFF670E"
         android:type="linear" />
 </shape>

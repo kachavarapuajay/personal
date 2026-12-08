@@ -28,6 +28,7 @@ open-source YouTube Music/YouTube client). Everything below was changed in sourc
 | Settings › Home feed, Taste, Quality, Topics | present | removed from the list and the search index |
 | Settings › Shorts player, Related videos, Video fullscreen, Song/Video switch | present | removed |
 | About | credits, website, GitHub, Reddit, creator, licence links, notices, changelog, donations | name + version + device info only |
+| Launcher icon | purple play badge (one artwork shared by 26 icon variants) | orange pinwheel mark, adaptive icon with background + foreground + monochrome layers |
 | Updater | off in the `foss` flavour | unchanged (build `foss`) |
 
 Downloads, playlists, library, lyrics, equaliser, scrobbling, backup, sync,
