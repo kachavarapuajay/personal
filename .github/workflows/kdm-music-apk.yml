@@ -29,6 +29,20 @@ jobs:
           yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
           "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.1" "build-tools;37.0.0" "build-tools;36.0.0"
 
+      - name: Configure Gradle for the runner
+        run: |
+          cat > gradle.properties <<'PROPS'
+          android.useAndroidX=true
+          kotlin.code.style=official
+          org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8
+          kotlin.daemon.jvmargs=-Xmx4g
+          org.gradle.workers.max=4
+          org.gradle.parallel=true
+          org.gradle.caching=true
+          org.gradle.configuration-cache=false
+          flow.nightlyBaseVersion=3.0.0
+          PROPS
+
       - name: Build APK
         run: ./gradlew :app:assembleFossDebug --stacktrace --console=plain
 
