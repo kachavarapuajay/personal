@@ -25,9 +25,11 @@ open-source YouTube Music/YouTube client). Everything below was changed in sourc
 | Subscriptions (video) tab | present | removed; route falls back to the Music tab |
 | Explore / video categories tab | present | removed; route falls back to the Music tab |
 | Video player surfaces | present | audio-only: video tracks are always disabled, no video ladder |
-| Settings › Home feed, Taste, Quality, Topics | present | removed from the list and the search index |
+| Settings › Home feed, Taste, Quality, Topics, Profiles, Sync, Diagnostics, Widgets, Wellbeing, Local media | present | removed from the list and the search index |
 | Settings › Shorts player, Related videos, Video fullscreen, Song/Video switch | present | removed |
 | About | credits, website, GitHub, Reddit, creator, licence links, notices, changelog, donations | name + version + device info only |
+| Changelog assets | 12 Flow release-note files | removed |
+| Donation prompt | shown after some use | never shown |
 | Launcher icon | purple play badge (one artwork shared by 26 icon variants) | orange pinwheel mark, adaptive icon with background + foreground + monochrome layers |
 | Launcher icon | purple play badge (one artwork shared by 26 icon variants) | orange pinwheel mark, adaptive icon with background + foreground + monochrome layers |
 | Updater | off in the `foss` flavour | unchanged (build `foss`) |
