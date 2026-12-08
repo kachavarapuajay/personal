@@ -43,22 +43,18 @@ jobs:
           flow.nightlyBaseVersion=3.0.0
           PROPS
 
+      # signingConfigs.release points at kdm-music-upload.jks, so this APK is already
+      # signed with the permanent release key.
       - name: Build release APK
         run: ./gradlew :app:assembleFossRelease --stacktrace --console=plain
 
-      - name: Sign release APK
+      - name: Collect and verify APK
         run: |
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           mkdir -p out
-          UNSIGNED=$(ls app/build/outputs/apk/foss/release/*universal*unsigned.apk 2>/dev/null | head -1 || ls app/build/outputs/apk/foss/release/*-unsigned.apk | head -1)
-          echo "unsigned: $UNSIGNED"
-          "$BT/zipalign" -p -f 4 "$UNSIGNED" out/aligned.apk
-          "$BT/apksigner" sign \
-            --ks kdm-music-upload.jks --ks-key-alias kdm-music \
-            --ks-pass "pass:KdmMusic#Store2026" --key-pass "pass:KdmMusic#Store2026" \
-            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
-            --out out/KDM-Music-1.0.0.apk out/aligned.apk
-          rm -f out/aligned.apk
+          APK=$(ls app/build/outputs/apk/foss/release/*universal*.apk | head -1)
+          echo "built: $APK"
+          cp "$APK" out/KDM-Music-1.0.0.apk
           "$BT/apksigner" verify --print-certs out/KDM-Music-1.0.0.apk | head -4
           ls -l out
 

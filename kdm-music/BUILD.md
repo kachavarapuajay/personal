@@ -37,10 +37,16 @@ interface and theme settings are all still there.
 
 ## Signing
 
-`kdm-music-upload.jks` in this folder is the upload key: alias `kdm-music`,
-password `KdmMusic#Store2026` (same for the key). Release APKs signed with it
-install over each other, so updates keep working. Keep the file safe — losing it
-means a new key and one uninstall on every device.
+`kdm-music-upload.jks` in this folder is the permanent release key: alias
+`kdm-music`, password `KdmMusic#Store2026` (same for the key), RSA 4096, valid
+until 2054. `signingConfigs.release` in `app/build.gradle.kts` picks it up
+automatically, so `./gradlew :app:assembleFossRelease` already emits a signed
+APK — no separate signing step, locally or in CI. Every build carries the same
+certificate, so updates install over each other.
+
+Keep the file safe: losing it means a new key and one uninstall on every device.
+Override it with `-PstoreFile=...` / `STORE_PASSWORD` / `KEY_ALIAS` /
+`KEY_PASSWORD` if you keep the key somewhere else.
 
 ## Build it
 

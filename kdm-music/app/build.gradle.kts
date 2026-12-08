@@ -122,20 +122,27 @@ android {
     }
 
     signingConfigs {
+        // The permanent KDM Music release key. It travels with the project so every build, here and
+        // in CI, carries the same certificate and installs over the previous one. Point the build at
+        // another key with -PstoreFile / STORE_PASSWORD etc. when you keep it elsewhere.
         create("release") {
-            storeFile = rootDir.resolve("release.keystore")
+            val permanentKey = rootDir.resolve("kdm-music-upload.jks")
+            storeFile =
+                (project.findProperty("storeFile") as? String)?.let(::file)
+                    ?: permanentKey.takeIf { it.exists() }
+                    ?: rootDir.resolve("release.keystore")
             storePassword = (project.findProperty("storePassword") as? String)
                 ?: localProperties.getProperty("storePassword")
                 ?: System.getenv("STORE_PASSWORD")
-                ?: ""
+                ?: "KdmMusic#Store2026"
             keyAlias = (project.findProperty("keyAlias") as? String)
                 ?: localProperties.getProperty("keyAlias")
                 ?: System.getenv("KEY_ALIAS")
-                ?: ""
+                ?: "kdm-music"
             keyPassword = (project.findProperty("keyPassword") as? String)
                 ?: localProperties.getProperty("keyPassword")
                 ?: System.getenv("KEY_PASSWORD")
-                ?: ""
+                ?: "KdmMusic#Store2026"
         }
         // One long-lived key for every nightly, so each build installs over the last one.
         create("nightly") {
