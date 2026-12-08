@@ -265,6 +265,17 @@ baselineProfile {
 // CI nightlies are numbered by workflow run: versionCode = run, versionName = <next>-nightly.<run>+<sha>.
 // Local nightly builds keep defaultConfig's version, so they never replace a CI nightly.
 androidComponents {
+    // CI builds are numbered by workflow run, so every APK carries its own version and installs as an
+    // update: versionCode = run number, versionName = 1.0.<run>. Local builds keep the values above.
+    onVariants(selector().withBuildType("release")) { variant ->
+        val run = providers.environmentVariable("GITHUB_RUN_NUMBER").map(String::toInt)
+        variant.outputs.forEach { output ->
+            val localCode = output.versionCode.get()
+            val localName = output.versionName.get()
+            output.versionCode.set(run.orElse(localCode))
+            output.versionName.set(run.map { "1.0.$it" }.orElse(localName))
+        }
+    }
     onVariants(selector().withBuildType("nightly")) { variant ->
         val run = providers.environmentVariable("GITHUB_RUN_NUMBER").map(String::toInt)
         val sha = providers.environmentVariable("GITHUB_SHA").map { it.take(7) }

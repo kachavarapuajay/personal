@@ -54,8 +54,10 @@ jobs:
           mkdir -p out
           APK=$(ls app/build/outputs/apk/foss/release/*universal*.apk | head -1)
           echo "built: $APK"
-          cp "$APK" out/KDM-Music-1.0.0.apk
-          "$BT/apksigner" verify --print-certs out/KDM-Music-1.0.0.apk | head -4
+          OUT="out/KDM-Music-1.0.${GITHUB_RUN_NUMBER}.apk"
+          cp "$APK" "$OUT"
+          "$BT/aapt2" dump badging "$OUT" | head -1
+          "$BT/apksigner" verify --print-certs "$OUT" | head -4
           ls -l out
 
       - uses: actions/upload-artifact@v4
