@@ -74,9 +74,9 @@ android {
             useSupportLibrary = true
         }
 
-        // Support all architectures for maximum device compatibility
+        // ARM phones only: 32-bit armv7 and 64-bit arm64.
         ndk {
-            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64"))
+            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a"))
         }
     }
 
@@ -91,7 +91,7 @@ android {
         abi {
             isEnable = true
             reset()
-            include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+            include("armeabi-v7a", "arm64-v8a")
             isUniversalApk = true
         }
     }

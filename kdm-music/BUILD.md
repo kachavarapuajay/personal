@@ -50,7 +50,7 @@ Or with your own toolchain:
 ./gradlew :app:assembleFossRelease      # unsigned release APK, sign it yourself
 ```
 
-Output: `app/build/outputs/apk/foss/debug/app-foss-universal-debug.apk`
+Output: `app/build/outputs/apk/foss/debug/app-foss-debug-universal.apk`
 
 `build-music.sh` also signs a release APK if you put `kdm-music-upload.keystore`
 next to it.
