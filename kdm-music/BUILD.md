@@ -1,0 +1,63 @@
+# KDM Music — build notes
+
+KDM Music is a music-only build of the KDM Tube app (itself a fork of the Flow
+open-source YouTube Music/YouTube client). Everything below was changed in source.
+
+## What this app is
+
+- **Package / applicationId:** `com.kdm.ytm`
+- **App name:** KDM Music
+- **Version:** 1.0.0 (1)
+- **Start screen:** the Music tab
+- **Bottom navigation:** Music · Search · Library · Downloads (nothing else)
+- **Playback:** audio only — video streams are never selected anywhere in the app
+
+## What was removed or changed
+
+| Item | Before | After |
+| --- | --- | --- |
+| Kotlin package / namespace | `io.github.aedev.flow` | `com.kdm.ytm` |
+| applicationId | `com.kdm.playtube` | `com.kdm.ytm` |
+| App label (all 36 locales) | KDM Tube | KDM Music |
+| Gradle root project | KDM Tube | KDM Music |
+| Home (video feed) tab and screen | present | removed; the old route opens the Music tab |
+| Shorts tab, player, saved Shorts | present | removed; routes fall back to the Music tab |
+| Subscriptions (video) tab | present | removed; route falls back to the Music tab |
+| Explore / video categories tab | present | removed; route falls back to the Music tab |
+| Video player surfaces | present | audio-only: video tracks are always disabled, no video ladder |
+| Settings › Home feed, Taste, Quality, Topics | present | removed from the list and the search index |
+| Settings › Shorts player, Related videos, Video fullscreen, Song/Video switch | present | removed |
+| About | credits, website, GitHub, Reddit, creator, licence links, notices, changelog, donations | name + version + device info only |
+| Updater | off in the `foss` flavour | unchanged (build `foss`) |
+
+Downloads, playlists, library, lyrics, equaliser, scrobbling, backup, sync,
+interface and theme settings are all still there.
+
+## Build it
+
+Requirements: JDK 21, Android SDK platform 37.1 + build-tools 36.0.0 / 37.0.0,
+~8 GB free disk, ~16 GB RAM.
+
+```
+cd kdm-music
+bash build-music.sh            # Linux / macOS, installs a private JDK+SDK if missing
+```
+
+Or with your own toolchain:
+
+```
+./gradlew :app:assembleFossDebug        # debug-signed APK, installs on any phone
+./gradlew :app:assembleFossRelease      # unsigned release APK, sign it yourself
+```
+
+Output: `app/build/outputs/apk/foss/debug/app-foss-debug-universal.apk`
+
+`build-music.sh` also signs a release APK if you put `kdm-music-upload.keystore`
+next to it.
+
+## Notes
+
+- The `foss` flavour is the one to build: no in-app updater, no Play Services.
+- Library names inside the source (e.g. `FlowApp`, `FlowTab`) are internal
+  identifiers, invisible to the user; only the user-visible identity changed.
+- The app is a derivative of a GPLv3 project, so `License` stays in the tree.

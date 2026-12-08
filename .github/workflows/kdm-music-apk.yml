@@ -1,0 +1,44 @@
+name: Build KDM Music APK
+
+on:
+  push:
+    paths:
+      - 'kdm-music/**'
+      - '.github/workflows/kdm-music-apk.yml'
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: kdm-music
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install SDK packages
+        run: |
+          sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platforms;android-37.1" "build-tools;37.0.0" "build-tools;36.0.0" "platform-tools"
+
+      - name: Build APK
+        run: ./gradlew :app:assembleFossDebug --stacktrace --console=plain
+
+      - name: Collect APKs
+        run: |
+          mkdir -p out
+          find app/build/outputs/apk -name "*.apk" -exec cp {} out/ \;
+          ls -l out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kdm-music-apk
+          path: kdm-music/out/*.apk
+          if-no-files-found: error
