@@ -1092,9 +1092,9 @@ class PlayerPreferences(
                 runCatching {
                     MusicPlayerBackgroundStyle.valueOf(
                         preferences[Keys.MUSIC_PLAYER_BACKGROUND_STYLE]
-                            ?: MusicPlayerBackgroundStyle.BLUR_GRADIENT.name,
+                            ?: MusicPlayerBackgroundStyle.DEFAULT.name,
                     )
-                }.getOrDefault(MusicPlayerBackgroundStyle.BLUR_GRADIENT)
+                }.getOrDefault(MusicPlayerBackgroundStyle.DEFAULT)
             }
 
     suspend fun setMusicPlayerBackgroundStyle(style: MusicPlayerBackgroundStyle) {
@@ -1278,7 +1278,7 @@ class PlayerPreferences(
     /** Whether previous and next sit flat against play/pause as a split button, or stand apart as pills. */
     val musicSplitTransport: Flow<Boolean> =
         context.playerPreferencesDataStore.data
-            .map { preferences -> preferences[Keys.MUSIC_SPLIT_TRANSPORT] ?: true }
+            .map { preferences -> preferences[Keys.MUSIC_SPLIT_TRANSPORT] ?: false }
 
     suspend fun setMusicSplitTransport(enabled: Boolean) {
         context.playerPreferencesDataStore.edit { preferences ->

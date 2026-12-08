@@ -43,12 +43,12 @@ internal fun rememberMusicPlayerAppearance(
     val context = LocalContext.current
     val playerPreferences = remember { PlayerPreferences(context) }
     val chosenStyle by playerPreferences.musicPlayerBackgroundStyle.collectAsState(
-        initial = MusicPlayerBackgroundStyle.BLUR_GRADIENT,
+        initial = MusicPlayerBackgroundStyle.DEFAULT,
     )
     val backgroundStyle = style ?: chosenStyle
     val hideArtwork by playerPreferences.hideMusicPlayerArtwork.collectAsState(initial = false)
     val sleepTimerButton by playerPreferences.musicSleepTimerButton.collectAsState(initial = false)
-    val splitTransport by playerPreferences.musicSplitTransport.collectAsState(initial = true)
+    val splitTransport by playerPreferences.musicSplitTransport.collectAsState(initial = false)
     val lyricsOnCover by playerPreferences.immersiveLyricsOnCover.collectAsState(initial = false)
     val followLightTheme by playerPreferences.musicPlayerFollowLightTheme.collectAsState(initial = false)
     val palette = rememberMediaPalette(thumbnailUrl)
