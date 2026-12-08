@@ -211,44 +211,49 @@ internal fun SyncScanContent(
     prompt: String,
     onScanned: (String) -> Unit,
 ) {
+    // KDM Music ships without the camera scanner: the pairing code is typed or pasted instead.
     val context = LocalContext.current
-    var hasPermission by remember {
-        mutableStateOf(
-            ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
-                PackageManager.PERMISSION_GRANTED,
-        )
-    }
-    val launcher =
-        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            hasPermission = granted
-        }
-    LaunchedEffect(Unit) {
-        if (!hasPermission) launcher.launch(Manifest.permission.CAMERA)
-    }
+    val scope = rememberCoroutineScope()
+    val clipboard = LocalClipboard.current
+    var connectionData by remember { mutableStateOf("") }
+    val trimmedData = connectionData.trim()
 
-    if (hasPermission) {
-        SyncStepHeader(
-            icon = Icons.Outlined.QrCodeScanner,
-            title = prompt,
-            body = stringResource(R.string.sync_scanning_hint),
-        )
-        QrScannerView(
-            onQrScanned = onScanned,
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .aspectRatio(1f)
-                    .clip(MaterialTheme.shapes.extraLarge),
-        )
-    } else {
-        SyncStepHeader(
-            icon = Icons.Outlined.CameraAlt,
-            title = stringResource(R.string.sync_grant_camera),
-            body = stringResource(R.string.sync_camera_permission_rationale),
-        )
-        SyncActionRow(
-            confirmLabel = stringResource(R.string.sync_grant_camera),
-            onConfirm = { launcher.launch(Manifest.permission.CAMERA) },
-        )
-    }
+    SyncStepHeader(
+        icon = Icons.Outlined.QrCode2,
+        title = prompt,
+        body = stringResource(R.string.sync_scan_manual_hint),
+    )
+    OutlinedTextField(
+        value = connectionData,
+        onValueChange = { connectionData = it.take(MAX_CONNECTION_DATA_LENGTH) },
+        label = { Text(stringResource(R.string.sync_connection_data_label)) },
+        modifier = Modifier.fillMaxWidth(),
+        minLines = 3,
+        trailingIcon = {
+            IconButton(
+                onClick = {
+                    scope.launch {
+                        clipboard.readPlainText(context)?.let {
+                            connectionData = it.take(MAX_CONNECTION_DATA_LENGTH)
+                        }
+                    }
+                },
+            ) {
+                Icon(
+                    Icons.Outlined.ContentPaste,
+                    contentDescription = stringResource(R.string.sync_paste_connection_data),
+                )
+            }
+        },
+        maxLines = 4,
+    )
+    SyncInfoRow(
+        icon = Icons.Outlined.Shield,
+        text = stringResource(R.string.sync_connection_data_security_note),
+    )
+    SyncActionRow(
+        confirmLabel = stringResource(R.string.sync_connect),
+        onConfirm = { onScanned(trimmedData) },
+        confirmEnabled = trimmedData.isNotEmpty(),
+    )
 }

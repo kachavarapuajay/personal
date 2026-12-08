@@ -3354,6 +3354,7 @@
     <string name="sync_scan_prompt_send_code">Point the camera at the other device\'s send QR code</string>
     <string name="sync_enter_connection_data">Enter connection data manually</string>
     <string name="sync_enter_connection_data_hint">Paste the connection data from the other device.</string>
+    <string name="sync_scan_manual_hint">This build has no camera scanner. Type or paste the pairing code from the other device.</string>
     <string name="sync_connection_data_label">Connection data</string>
     <string name="sync_paste_connection_data">Paste connection data</string>
     <string name="sync_connection_data_security_note">Contains a temporary key. Only share it with the device you are syncing.</string>

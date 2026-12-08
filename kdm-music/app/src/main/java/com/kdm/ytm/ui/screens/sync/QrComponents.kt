@@ -2,12 +2,6 @@ package com.kdm.ytm.ui.screens.sync
 
 import android.graphics.Bitmap
 import android.graphics.Color
-import androidx.camera.core.CameraSelector
-import androidx.camera.core.ImageAnalysis
-import androidx.camera.core.ImageProxy
-import androidx.camera.core.Preview
-import androidx.camera.lifecycle.ProcessCameraProvider
-import androidx.camera.view.PreviewView
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.relocation.BringIntoViewRequester
@@ -17,25 +11,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
-import androidx.core.content.ContextCompat
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.google.zxing.BarcodeFormat
-import com.google.zxing.BinaryBitmap
-import com.google.zxing.DecodeHintType
 import com.google.zxing.EncodeHintType
-import com.google.zxing.MultiFormatReader
-import com.google.zxing.NotFoundException
-import com.google.zxing.PlanarYUVLuminanceSource
-import com.google.zxing.common.HybridBinarizer
 import com.google.zxing.qrcode.QRCodeWriter
 import com.kdm.ytm.R
 import com.kdm.ytm.ui.components.shared.LocalDpadNavigation
-import java.util.concurrent.Executors
-import java.util.concurrent.atomic.AtomicBoolean
 
 private val QrMaxWidthWithRemote = 240.dp
 
@@ -95,93 +77,3 @@ private fun generateQrBitmap(
     } catch (e: Exception) {
         null
     }
-
-/**
- * CameraX preview that decodes a QR code from the live frames with ZXing (FOSS — no ML Kit) and
- * invokes [onQrScanned] once. The caller must already hold the CAMERA permission.
- */
-@Composable
-fun QrScannerView(
-    onQrScanned: (String) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val lifecycleOwner = LocalLifecycleOwner.current
-    val scanned = remember { AtomicBoolean(false) }
-    val executor = remember { Executors.newSingleThreadExecutor() }
-
-    AndroidView(
-        modifier = modifier,
-        factory = { ctx ->
-            val previewView = PreviewView(ctx)
-            val providerFuture = ProcessCameraProvider.getInstance(ctx)
-            providerFuture.addListener({
-                val provider = providerFuture.get()
-                val preview =
-                    Preview.Builder().build().also {
-                        it.setSurfaceProvider(previewView.surfaceProvider)
-                    }
-                val analysis =
-                    ImageAnalysis
-                        .Builder()
-                        .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-                        .build()
-                analysis.setAnalyzer(
-                    executor,
-                    QrAnalyzer { result ->
-                        if (scanned.compareAndSet(false, true)) onQrScanned(result)
-                    },
-                )
-                runCatching {
-                    provider.unbindAll()
-                    provider.bindToLifecycle(
-                        lifecycleOwner,
-                        CameraSelector.DEFAULT_BACK_CAMERA,
-                        preview,
-                        analysis,
-                    )
-                }
-            }, ContextCompat.getMainExecutor(ctx))
-            previewView
-        },
-    )
-}
-
-/** Decodes the luminance plane of each frame with ZXing; ignores frames without a QR. */
-private class QrAnalyzer(
-    private val onResult: (String) -> Unit,
-) : ImageAnalysis.Analyzer {
-    private val reader =
-        MultiFormatReader().apply {
-            setHints(mapOf(DecodeHintType.POSSIBLE_FORMATS to listOf(BarcodeFormat.QR_CODE)))
-        }
-
-    override fun analyze(image: ImageProxy) {
-        try {
-            val plane = image.planes[0]
-            val buffer = plane.buffer
-            val data = ByteArray(buffer.remaining())
-            buffer.get(data)
-            val rowStride = plane.rowStride
-            val source =
-                PlanarYUVLuminanceSource(
-                    data,
-                    rowStride,
-                    image.height,
-                    0,
-                    0,
-                    image.width,
-                    image.height,
-                    false,
-                )
-            val result = reader.decodeWithState(BinaryBitmap(HybridBinarizer(source)))
-            onResult(result.text)
-        } catch (e: NotFoundException) {
-            // no QR in this frame — keep scanning
-        } catch (e: Exception) {
-            // ignore transient decode errors
-        } finally {
-            reader.reset()
-            image.close()
-        }
-    }
-}
