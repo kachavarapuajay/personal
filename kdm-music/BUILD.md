@@ -35,6 +35,13 @@ open-source YouTube Music/YouTube client). Everything below was changed in sourc
 Downloads, playlists, library, lyrics, equaliser, scrobbling, backup, sync,
 interface and theme settings are all still there.
 
+## Signing
+
+`kdm-music-upload.jks` in this folder is the upload key: alias `kdm-music`,
+password `KdmMusic#Store2026` (same for the key). Release APKs signed with it
+install over each other, so updates keep working. Keep the file safe — losing it
+means a new key and one uninstall on every device.
+
 ## Build it
 
 Requirements: JDK 21, Android SDK platform 37.1 + build-tools 36.0.0 / 37.0.0,
@@ -43,6 +50,17 @@ Requirements: JDK 21, Android SDK platform 37.1 + build-tools 36.0.0 / 37.0.0,
 ```
 cd kdm-music
 bash build-music.sh            # Linux / macOS, installs a private JDK+SDK if missing
+```
+
+`build-music.sh` builds the debug APK; for the small, shipped artefact build the
+release variant (R8 + resource shrinking, ~19 MB instead of ~63 MB) and sign it:
+
+```
+./gradlew :app:assembleFossRelease
+zipalign -p -f 4 app/build/outputs/apk/foss/release/*universal*-unsigned.apk aligned.apk
+apksigner sign --ks kdm-music-upload.jks --ks-key-alias kdm-music \
+  --ks-pass pass:'KdmMusic#Store2026' --key-pass pass:'KdmMusic#Store2026' \
+  --out KDM-Music-1.0.0.apk aligned.apk
 ```
 
 Or with your own toolchain:
