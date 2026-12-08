@@ -7,7 +7,7 @@ open-source YouTube Music/YouTube client). Everything below was changed in sourc
 
 - **Package / applicationId:** `com.kdm.ytm`
 - **App name:** KDM Music
-- **Version:** 1.0.0 (1)
+- **Version:** 1.0.<run> (<run>) — every CI build is numbered by its workflow run
 - **Start screen:** the Music tab
 - **Bottom navigation:** Music · Search · Library · Downloads (nothing else)
 - **Playback:** audio only — video streams are never selected anywhere in the app
@@ -35,6 +35,10 @@ open-source YouTube Music/YouTube client). Everything below was changed in sourc
 | Settings list | Appearance, Language & region, Playback, Content, Integrations, Profiles, Backup, Sync, History, Downloads, Notifications, Network, Wellbeing, Security, About, Diagnostics | Appearance, Language & region, Playback, Music home, Library, Integrations, Backup, History, Downloads, Notifications, Network, Security, About |
 | Settings rows | video player appearance, Shorts appearance, picture-in-picture, captions/audio language, comments and SponsorBlock buttons, new-video and Shorts alerts, original titles, Content/Home-feed chips and new-video button | removed |
 | Navigation bar order list | offered all eight tabs | offers only Home, Search, Library, Downloads |
+| Library | History, Playlists, Watch Later, Liked videos, Liked music, Downloads, Saved Shorts, Local media, Notes, Settings | History, Playlists, Liked music, Downloads, Settings |
+| Appearance | video card style, channel-avatar group badges, video card buttons | removed |
+| Playback | start videos paused, autoplay related videos, global video loop | removed |
+| Downloads | opened on video downloads | opens on music downloads |
 | On-disk folders | Download/KDM Tube, Music/KDM Tube | Download/KDMusic, Music/KDMusic |
 | Backup files and titles | flow_backup.json, kdm_tube_master_backup.zip, "Master Backup" | KDMusic_backup.json, KDMusic_master_backup.zip, "KDMusic Master Backup" |
 | Scrobble client and MP4 encoder tag | KDM Tube | KDMusic |

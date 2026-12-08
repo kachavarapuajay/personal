@@ -204,13 +204,6 @@ internal fun AppearanceScreen(
                 enabled = topBarProfile,
             )
             switch(AppearanceIndex.topBarHideOnScroll, topBarHideOnScroll, viewModel::setTopBarHideOnScroll)
-            toggleGroup(AppearanceIndex.videoCardStyle, cardStyleOptions, videoCardStyle, viewModel::setVideoCardStyle)
-            switch(AppearanceIndex.groupBadges, groupBadges, viewModel::setGroupBadges)
-        }
-        group(key = "appearance.cards", header = R.string.settings_section_video_cards) {
-            switch(AppearanceIndex.cardLikeButtons, cardLikeButtons, viewModel::setCardLikeButtons)
-            switch(AppearanceIndex.cardWatchProgress, viewModel.cardWatchProgress, viewModel::setCardWatchProgress)
-            switch(AppearanceIndex.cardMarkWatched, cardMarkWatched, viewModel::setCardMarkWatched)
         }
         group(key = "appearance.more", header = R.string.settings_section_more) {
             listOf(

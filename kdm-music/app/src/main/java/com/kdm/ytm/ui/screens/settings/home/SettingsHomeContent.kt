@@ -66,7 +66,6 @@ internal fun SettingsListScope.homeContent(
         page(SettingsDestination.PLAYBACK)
         page(SettingsDestination.MUSIC_HOME)
         page(SettingsDestination.LIBRARY)
-        page(SettingsDestination.INTEGRATIONS)
     }
     group(key = "home.data", header = R.string.settings_group_data) {
         page(SettingsDestination.BACKUP)

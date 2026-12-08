@@ -61,10 +61,10 @@ internal enum class LibrarySection(
             buildList {
                 add(HISTORY)
                 if (separatePlaylistKinds) addAll(listOf(VIDEO_PLAYLISTS, MUSIC_PLAYLISTS)) else add(PLAYLISTS)
-                addAll(listOf(WATCH_LATER, LIKED_VIDEOS, LIKED_MUSIC, DOWNLOADS, SAVED_SHORTS))
+                addAll(listOf(LIKED_MUSIC, DOWNLOADS))
             }
 
-        val settingsAndData: List<LibrarySection> = listOf(LOCAL_MEDIA, NOTES, SETTINGS)
+        val settingsAndData: List<LibrarySection> = listOf(SETTINGS)
 
         fun fromStored(names: Set<String>): Set<LibrarySection> = entries.filterTo(HashSet()) { it.name in names }
     }
