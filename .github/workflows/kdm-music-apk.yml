@@ -50,7 +50,7 @@ jobs:
         run: |
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           mkdir -p out
-          UNSIGNED=$(ls app/build/outputs/apk/foss/release/*-unsigned.apk | head -1)
+          UNSIGNED=$(ls app/build/outputs/apk/foss/release/*universal*unsigned.apk 2>/dev/null | head -1 || ls app/build/outputs/apk/foss/release/*-unsigned.apk | head -1)
           echo "unsigned: $UNSIGNED"
           "$BT/zipalign" -p -f 4 "$UNSIGNED" out/aligned.apk
           "$BT/apksigner" sign \
