@@ -16,6 +16,12 @@ internal object SettingsIndex {
             SettingsDestination.DISCOVER_CHANNELS,
             SettingsDestination.QUALITY,
             SettingsDestination.TOPICS,
+            SettingsDestination.PROFILES,
+            SettingsDestination.SYNC,
+            SettingsDestination.DIAGNOSTICS,
+            SettingsDestination.WIDGETS,
+            SettingsDestination.WELLBEING,
+            SettingsDestination.LOCAL_MEDIA,
         )
 
     /** Keys whose row is about watching rather than listening. */

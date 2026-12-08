@@ -17,28 +17,30 @@ object FlowPalettes {
             ThemeMode.DARK to
                 PalettePair(
                     id = "default",
+                    // The app icon's orange. Every other palette is offered beside it in
+                    // Settings › Appearance › Theme.
                     light =
                         PaletteSeed(
-                            primary = Color(0xFF7B2FF7),
+                            primary = Color(0xFFE8590C),
                             onPrimary = Color(0xFFFFFFFF),
-                            secondary = Color(0xFF606060),
+                            secondary = Color(0xFF8A5A3B),
                             background = Color(0xFFFFFFFF),
-                            surface = Color(0xFFF3F3F3),
-                            onSurface = Color(0xFF111111),
-                            onSurfaceVariant = Color(0xFF5F5F5F),
-                            outline = Color(0xFFD7D7D7),
+                            surface = Color(0xFFF5F1EE),
+                            onSurface = Color(0xFF171310),
+                            onSurfaceVariant = Color(0xFF5F574F),
+                            outline = Color(0xFFD9D2CC),
                             error = Color(0xFFD32F2F),
                         ),
                     dark =
                         PaletteSeed(
-                            primary = Color(0xFF7B2FF7),
-                            onPrimary = Color(0xFFFFFFFF),
-                            secondary = Color(0xFFAAAAAA),
+                            primary = Color(0xFFFF8C24),
+                            onPrimary = Color(0xFF2B1400),
+                            secondary = Color(0xFFD9A176),
                             background = Color(0xFF0F0F0F),
-                            surface = Color(0xFF1D1D1D),
-                            onSurface = Color(0xFFF4F4F4),
-                            onSurfaceVariant = Color(0xFFB8B8B8),
-                            outline = Color(0xFF343434),
+                            surface = Color(0xFF1D1B19),
+                            onSurface = Color(0xFFF6F2EF),
+                            onSurfaceVariant = Color(0xFFBDB4AC),
+                            outline = Color(0xFF3A3531),
                             error = Color(0xFFEF5350),
                         ),
                 ),

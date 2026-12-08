@@ -61,7 +61,6 @@ internal fun SettingsListScope.homeContent(
     group(key = "home.look", header = R.string.settings_group_look) {
         page(SettingsDestination.APPEARANCE)
         page(SettingsDestination.LANGUAGE_REGION)
-        page(SettingsDestination.WIDGETS)
     }
     group(key = "home.watching", header = R.string.settings_group_watching) {
         page(SettingsDestination.PLAYBACK)
@@ -69,21 +68,17 @@ internal fun SettingsListScope.homeContent(
         page(SettingsDestination.INTEGRATIONS)
     }
     group(key = "home.data", header = R.string.settings_group_data) {
-        page(SettingsDestination.PROFILES)
         page(SettingsDestination.BACKUP)
-        page(SettingsDestination.SYNC)
         page(SettingsDestination.HISTORY)
         page(SettingsDestination.DOWNLOADS)
     }
     group(key = "home.system", header = R.string.settings_group_system) {
         page(SettingsDestination.NOTIFICATIONS)
         page(SettingsDestination.NETWORK)
-        page(SettingsDestination.WELLBEING)
         page(SettingsDestination.SECURITY)
     }
     group(key = "home.about", header = R.string.settings_header_about) {
         page(SettingsDestination.ABOUT)
-        page(SettingsDestination.DIAGNOSTICS)
         if (BuildConfig.UPDATER_ENABLED) {
             nav(
                 HomeIndex.checkForUpdates,

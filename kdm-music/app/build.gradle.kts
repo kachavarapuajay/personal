@@ -34,6 +34,8 @@ fun secretValue(
 // Every values folder that carries a strings.xml, as its resource qualifier (pt-rBR, b+yue+Hant).
 // The in-app picker, the generated locale config and the APK's resources all follow this list, so a
 // new Weblate language shows up in all three at once.
+private val shippedLocales = setOf("hi")
+
 fun translatedLocaleQualifiers(): List<String> =
     file("src/main/res")
         .listFiles()
@@ -41,6 +43,8 @@ fun translatedLocaleQualifiers(): List<String> =
         .filter { it.isDirectory && it.resolve("strings.xml").exists() && it.name.startsWith("values-") }
         .map { it.name.removePrefix("values-") }
         .filter { it.startsWith("b+") || Regex("[a-z]{2,3}(-r[A-Z]{2})?").matches(it) }
+        // KDM Music ships English and Hindi; the other translations were most of the resource table.
+        .filter { it in shippedLocales }
         .sorted()
 
 fun translatedLocaleTags(): List<String> =
@@ -74,9 +78,9 @@ android {
             useSupportLibrary = true
         }
 
-        // ARM phones only: 32-bit armv7 and 64-bit arm64.
+        // 64-bit ARM only: covers every ARMv8/ARMv9 phone and tablet.
         ndk {
-            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a"))
+            abiFilters.addAll(listOf("arm64-v8a"))
         }
     }
 
@@ -91,7 +95,7 @@ android {
         abi {
             isEnable = true
             reset()
-            include("armeabi-v7a", "arm64-v8a")
+            include("arm64-v8a")
             isUniversalApk = true
         }
     }

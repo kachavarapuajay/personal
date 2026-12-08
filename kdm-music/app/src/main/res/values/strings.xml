@@ -1312,8 +1312,8 @@
     <string name="theme_desc_sky_blue">A light, airy palette with open sky blues.</string>
     <string name="theme_name_cream_paper">Cream Paper</string>
     <string name="theme_desc_cream_paper">Warm paper tones for cosy daytime reading.</string>
-    <string name="theme_name_classic_dark">KDM Music Default</string>
-    <string name="theme_desc_classic_dark">The KDM Music palette with the app icon\'s purple accent.</string>
+    <string name="theme_name_classic_dark">KDM Orange</string>
+    <string name="theme_desc_classic_dark">The app icon\'s orange, in light and dark.</string>
     <string name="theme_name_true_black">True Black</string>
     <string name="theme_desc_true_black">Pure OLED</string>
     <string name="theme_name_monochrome">Monochrome</string>

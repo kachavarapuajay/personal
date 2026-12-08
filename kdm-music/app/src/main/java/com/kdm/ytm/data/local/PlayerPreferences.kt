@@ -3776,7 +3776,7 @@ class PlayerPreferences(
 
     val donationPromptDisabled: Flow<Boolean> =
         context.devicePreferencesDataStore.data
-            .map { preferences -> preferences[DeviceKeys.DONATION_PROMPT_DISABLED] ?: false }
+            .map { preferences -> preferences[DeviceKeys.DONATION_PROMPT_DISABLED] ?: true }
 
     suspend fun setDonationFirstLaunchTime(timeMillis: Long) {
         context.devicePreferencesDataStore.edit { preferences ->
