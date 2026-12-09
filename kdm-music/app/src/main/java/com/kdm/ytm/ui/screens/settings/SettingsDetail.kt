@@ -104,8 +104,9 @@ internal fun SettingsDetail(
             NavigationBarScreen(onBack = onBack, highlight = target.highlight)
         }
 
+        // KDM Music has no feeds: the page is not part of the app any more.
         SettingsDestination.CONTENT -> {
-            ContentSettingsScreen(onBack = onBack, highlight = target.highlight, onNavigate = onNavigate)
+            Unit
         }
 
         SettingsDestination.MUSIC_HOME -> {
