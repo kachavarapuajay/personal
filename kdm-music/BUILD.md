@@ -39,6 +39,7 @@ open-source YouTube Music/YouTube client). Everything below was changed in sourc
 | Appearance | video card style, channel-avatar group badges, video card buttons | removed |
 | Playback | start videos paused, autoplay related videos, global video loop | removed |
 | Downloads | opened on video downloads | opens on music downloads |
+| Defaults | floating navigation bar, blur-gradient player background, split transport buttons | full-width standard bar, Default Surface player background, separate transport pills |
 | On-disk folders | Download/KDM Tube, Music/KDM Tube | Download/KDMusic, Music/KDMusic |
 | Backup files and titles | flow_backup.json, kdm_tube_master_backup.zip, "Master Backup" | KDMusic_backup.json, KDMusic_master_backup.zip, "KDMusic Master Backup" |
 | Scrobble client and MP4 encoder tag | KDM Tube | KDMusic |

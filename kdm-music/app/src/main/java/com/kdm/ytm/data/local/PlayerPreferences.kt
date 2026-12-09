@@ -1756,7 +1756,7 @@ class PlayerPreferences(
             .map { preferences ->
                 preferences[Keys.BOTTOM_NAV_STYLE]
                     ?.let { stored -> runCatching { NavBarStyle.valueOf(stored) }.getOrNull() }
-                    ?: NavBarStyle.FLOATING
+                    ?: NavBarStyle.STANDARD
             }.distinctUntilChanged()
 
     suspend fun setBottomNavStyle(style: NavBarStyle) {
@@ -6019,7 +6019,7 @@ enum class NavBarStyle {
 }
 
 data class NavBarLook(
-    val style: NavBarStyle = NavBarStyle.FLOATING,
+    val style: NavBarStyle = NavBarStyle.STANDARD,
     val labels: NavBarLabels = NavBarLabels.ALWAYS,
     val scrub: Boolean = true,
     val iconPop: Boolean = false,
