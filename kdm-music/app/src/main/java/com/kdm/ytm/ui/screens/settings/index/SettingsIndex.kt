@@ -18,7 +18,6 @@ internal object SettingsIndex {
             SettingsDestination.TOPICS,
             SettingsDestination.PROFILES,
             SettingsDestination.SYNC,
-            SettingsDestination.DIAGNOSTICS,
             SettingsDestination.WIDGETS,
             SettingsDestination.WELLBEING,
             SettingsDestination.LOCAL_MEDIA,

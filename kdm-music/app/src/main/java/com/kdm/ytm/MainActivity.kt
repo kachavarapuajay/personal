@@ -2,6 +2,7 @@ package com.kdm.ytm
 
 import android.app.PictureInPictureUiState
 import android.content.Context
+import android.content.pm.PackageManager
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
@@ -66,6 +67,8 @@ private const val PORTRAIT_REEL_ASPECT_RATIO = 9f / 16f
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+    private var askedPlaybackNotification = false
+
     private val links = IncomingLinks()
     private val hardwareKeyboard = HardwareKeyboardState()
 
@@ -372,6 +375,22 @@ class MainActivity : ComponentActivity() {
         pendingAutoPip = false
         pipDismissCheckJob?.cancel()
         PictureInPictureHelper.dismissPopup(this)
+        ensurePlaybackNotificationPermission()
+    }
+
+    /**
+     * The media notification is what keeps the music service in the foreground. A build that never
+     * asked for POST_NOTIFICATIONS plays silently in the notification shade, and some ROMs then
+     * treat the service as a background app and stop it. Ask once, the first time music plays.
+     */
+    private fun ensurePlaybackNotificationPermission() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        if (askedPlaybackNotification) return
+        if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) return
+        val state = com.kdm.ytm.player.EnhancedMusicPlayerManager.playerState.value
+        if (!state.isPlaying && !state.isBuffering && !state.isPreparing) return
+        askedPlaybackNotification = true
+        requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), NOTIFICATION_PERMISSION_REQUEST)
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
@@ -610,5 +629,6 @@ class MainActivity : ComponentActivity() {
 
     companion object {
         const val EXTRA_BENCHMARK_BYPASS_ONBOARDING = "com.kdm.ytm.extra.BENCHMARK_BYPASS_ONBOARDING"
+        private const val NOTIFICATION_PERMISSION_REQUEST = 4107
     }
 }
